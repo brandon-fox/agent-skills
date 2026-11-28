@@ -1,0 +1,13 @@
+{
+  "name": "agent-skills",
+  "description": "Brandon's custom skills, one source for every agent",
+  "owner": { "name": "brandon-fox" },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "description": "Brandon's custom skills: personal ops, Monarch, WoW coaching, burn runs, leak guard",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

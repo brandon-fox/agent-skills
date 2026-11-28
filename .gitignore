@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+# Private overlay files: committed only in the private repo (git add -f)
+skills/*/references/local.md
+.leak-terms
