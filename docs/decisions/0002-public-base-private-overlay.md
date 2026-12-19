@@ -9,14 +9,14 @@ The skills serve two audiences. Brandon's own machines need his real paths, host
 ## Decision
 Two repos.
 - **Public** (this repo): scrubbed skills. Personal values appear as `<placeholders>` (for example `<vault>`, `<gaming-pc>`, `<scorecard-doc>`). A skill that uses one says to read `references/local.md` in its folder, and to ask when that file is missing.
-- **Private overlay** (`brandon-fox/agent-skills-private`, the original repo, renamed): merges this repo's `main` and adds only overlay files: `skills/<name>/references/local.md` (placeholder values), `.leak-terms` (personal regexes for the leak guard), private-only skills and private docs. It is the personal install.
+- **Private overlay** (`brandon-fox/agent-skills-private`, the original repo, renamed): merges this repo's `main` and adds only overlay files: `skills/<name>/references/local.md` (placeholder values), `.gitleaks.local.toml` (personal rules for the leak guard; it extends `.gitleaks.toml`), private-only skills and private docs. It is the personal install.
 
 Overlay files are git-ignored here, so they can't be committed by accident; the private repo adds them with `git add -f`. The private repo keeps its own history and syncs by merging this repo's `main` (never a force-push of its `main`). Because the overlay only adds files, those merges don't conflict.
 
 Plugin names stay the same in both repos. Install one or the other on a machine, never both.
 
 ## Rules
-- Nothing personal is ever committed here: the leak guard checks every file, and the private repo's `.leak-terms` adds its personal terms there.
+- Nothing personal is ever committed here: the leak guard checks every file, and the private repo's `.gitleaks.local.toml` adds its personal terms there.
 - An overlay never edits a file this repo owns. If it must, change this repo first (add a placeholder) and overlay the value.
 
 ## Kill criterion (Brandon judges)

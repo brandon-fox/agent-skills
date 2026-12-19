@@ -1,13 +1,8 @@
----
-name: "guardian-ui-addons"
-description: "Specify and maintain Sinnaris's in-game UI and addon setup for Guardian tanking: WeakAuras timer bars from the rotation flow, BigWigs/DBM custom timers from boss cheat sheets, nameplate and Edit Mode layout; record it in the Sinnaris project."
----
-
 # UI & Addons — Sinnaris
 
 Use this when Brandon asks what to track on screen, how to set up timers for a boss, which addons to install, or after a log review shows a miss that a visible timer would have prevented (Mangle sitting ready, SI unused, Murder in a Row eaten, Heartstop Poison at 6 stacks, Fel Rage never soothed). Output is a UI spec he can build in-game in one sitting, saved as `sinnaris/ui-setup.md`, plus WeakAuras custom-trigger Lua where a stock trigger can't do it. Ability facts in the spec come from `sinnaris/meta.md` (verified by `wow-fact-check`), not memory.
 
-The UI exists to serve the decision loop in `guardian-log-review`: the boss bar sits above everything, the Soothe/dispel row sits above the lanes, the GCD lane needs two clocks and two glows, the off-GCD lane needs stacks, charges and HP thresholds.
+The UI exists to serve the decision loop in `wow-log-review` (guardian mode): the boss bar sits above everything, the Soothe/dispel row sits above the lanes, the GCD lane needs two clocks and two glows, the off-GCD lane needs stacks, charges and HP thresholds.
 
 ## 1. Inventory first
 

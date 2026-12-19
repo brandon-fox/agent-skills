@@ -1,11 +1,6 @@
----
-name: "back-hit-scan"
-description: "Scan Sylvas's WoW combat logs for melee hits taken from behind (turn-and-run, planted with mobs behind), score OKR O4, and list video seek times to review in the Archon recordings."
----
-
 # Back-Hit Scan — Sylvas
 
-Use this skill when Brandon asks about getting hit in the back, turning and running, facing, positioning, or Heroic Leap / Charge use; when he asks to scan or flag a night's logs for video review; and as the O4 section of any Prot log review of a key at +10 or higher. It complements `prot-warrior-log-review` (rotation, defensives, stops); this one only looks at where enemies stood relative to Sylvas's shield.
+Use this skill when Brandon asks about getting hit in the back, turning and running, facing, positioning, or Heroic Leap / Charge use; when he asks to scan or flag a night's logs for video review; and as the O4 section of any Prot log review of a key at +10 or higher. It complements `wow-log-review` (prot-warrior mode) (rotation, defensives, stops); this one only looks at where enemies stood relative to Sylvas's shield.
 
 Why it matters (10/4 baseline): a melee swing from behind is blocked 3% of the time against 86% from the front and costs about 2.2x the damage. It was 13% of the swings and 25% of the melee damage Sylvas took in both Murder Row keys.
 
@@ -21,7 +16,7 @@ Why it matters (10/4 baseline): a melee swing from behind is blocked 3% of the t
 Run on the device shell. Python 3, standard library only. A 300 MB log parses in a few seconds. Never load the log into context.
 
 ```
-python3 backhit.py "<log>" --videos "$HOME/mnt/ArchonVideos/warcraft-live" --json "<out>/back-hits.json" --top 40 > "<out>/back-hits.txt"
+python3 backhit.py "<log>" --videos "<archon-videos>/warcraft-live" --json "<out>/back-hits.json" --top 40 > "<out>/back-hits.txt"
 ```
 
 - `<out>` is `ArchonVideos\_sylvas-review\<YYYY-MM-DD>\` (date of the log). Create it if missing.

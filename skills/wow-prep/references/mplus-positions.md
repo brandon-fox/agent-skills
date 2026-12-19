@@ -1,8 +1,3 @@
----
-name: "mplus-positions-guide"
-description: "Build or refresh a Mythic+ pull-positions guide for one dungeon (Sinnaris or Sylvas) from a public top route, his combat logs, Archon frames and current guides, with MDT notes."
----
-
 # M+ Positions Guide
 
 The output is one doc per dungeon, `sinnaris/<slug>-positions.md` (or the Sylvas project's equivalent). It covers tank, melee and ranged placement per pull at the key range Brandon is pushing, an MDT import string with one map note per pull, and a map PNG. `sinnaris/positions-index.md` lists them.

@@ -20,4 +20,4 @@ Feature: Public base with a private overlay
     Given a file with a local path, private link, document id or non-noreply email
     When pre-commit runs in either repo
     Then the leak guard fails
-    And in the private repo it also fails on any .leak-terms match outside overlay files
+    And in the private repo it also fails on any .gitleaks.local.toml rule match outside overlay files

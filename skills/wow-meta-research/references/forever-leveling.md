@@ -1,8 +1,3 @@
----
-name: "forever-leveling-progress"
-description: "Check Brandon's WoW Forever leveling progress against the project leveling plan and give the next three steps; use when he reports level, zone or asks what's next."
----
-
 # Forever Leveling Progress
 
 Inputs: Brandon's current level, zone, /played (optional), gear or professions he mentions. Source of truth: project doc `claude/forever-leveling-plan.md`.

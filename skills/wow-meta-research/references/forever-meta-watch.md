@@ -1,13 +1,8 @@
----
-name: "forever-meta-watch"
-description: "Daily check of WoW Forever Prot Warrior changes from Blizzard posts, guide changelogs, creators and experienced players; report at most three graded changes and record them in the WoW FOREVER project."
----
-
 # Forever Meta Watch — Tauren Prot Warrior
 
 Purpose: keep Brandon's Forever docs current with what changed since the last run — hotfixes, talent or rotation shifts, stat targets, raid findings, and techniques experienced tanks are adopting. Output is a short diff, not a digest. Most runs the right answer is one line: nothing actionable changed.
 
-Runs on two scheduled windows (section 7) or when Brandon asks "what changed". Sibling of `guardian-meta-research`; facts it adopts follow `wow-fact-check` rules.
+Runs on two scheduled windows (section 7) or when Brandon asks "what changed". Sibling of `wow-meta-research` (guardian-meta mode); facts it adopts follow `wow-fact-check` rules.
 
 ## 0. Honest limits
 - Claude cannot watch live video or read Twitch chat in real time. Creator input comes from stream titles, VOD/YouTube titles and descriptions, pinned build links, and transcripts only when a page exposes them (VERIFY per source). Never claim to have watched a stream.
@@ -33,7 +28,7 @@ Newest first, since the last run:
 - **Noise:** opinion, tier-list reshuffles without new data, drama, boost-site claims without a primary source. Drop.
 
 ## 4. Diff and translate
-For each Confirmed/Consensus change: old → new, source, date, and what Brandon does differently. Conflicts: name both, pick one (Blizzard > tooltip > guide consensus > creator). If a change contradicts a published doc or skill (`forever-character-spec`, `forever-leveling-plan`, `forever-guide-1-20`, `forever-raid-ready`, class auxiliaries, `forever-log-review`), fix the docs in the same run and propose the skill update.
+For each Confirmed/Consensus change: old → new, source, date, and what Brandon does differently. Conflicts: name both, pick one (Blizzard > tooltip > guide consensus > creator). If a change contradicts a published doc or skill (`forever-character-spec`, `forever-leveling-plan`, `forever-guide-1-20`, `forever-raid-ready`, class auxiliaries, `wow-log-review` (forever mode)), fix the docs in the same run and propose the skill update.
 
 ## 5. Report (SendUserMessage when scheduled)
 - No change: one line, "Forever Prot: nothing actionable since <time>." No push notification.

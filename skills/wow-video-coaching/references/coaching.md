@@ -1,17 +1,12 @@
----
-name: "guardian-video-coaching"
-description: "Coach Brandon's tank play from a night's Archon recordings: run frame sync and frame review, merge each moment's log facts with what the screen showed, critique it, and write a dated coaching plan with drills to the character's project."
----
-
 # Video Coaching (Sinnaris; Sylvas with --name)
 
-Use when Brandon asks to review the recordings, critique a night, or coach movement and mechanics. The log review says *what* went wrong; this says *why* it went wrong on screen and what to practice. Pipeline: `archon-log-frame-sync` (local compute) → `archon-video-review` (a dozen frames) → this skill (critique and plan). Compute stays on his PC; the conversation carries only the index, the sheets opened, and the report.
+Use when Brandon asks to review the recordings, critique a night, or coach movement and mechanics. The log review says *what* went wrong; this says *why* it went wrong on screen and what to practice. Pipeline: `wow-video-coaching` (frame-sync mode) (local compute) → `wow-video-coaching` (frame-review mode) (a dozen frames) → this skill (critique and plan). Compute stays on his PC; the conversation carries only the index, the sheets opened, and the report.
 
 ## 1. Order of operations
 
-1. Run the character's log review first if there isn't one for the night (`guardian-log-review` for Sinnaris, `prot-warrior-log-review` + `back-hit-scan` for Sylvas). Export its flagged moments to `extra.json` (`{t, type, note, seek}`) so frame sync ranks them with its own.
-2. Run `archon-log-frame-sync` with `--moments extra.json`. Read `index.txt`.
-3. Run `archon-video-review` within budget.
+1. Run the character's log review first if there isn't one for the night (`wow-log-review` (guardian mode) for Sinnaris, `wow-log-review` (prot-warrior mode) + `wow-log-review` (back-hit-scan mode) for Sylvas). Export its flagged moments to `extra.json` (`{t, type, note, seek}`) so frame sync ranks them with its own.
+2. Run `wow-video-coaching` (frame-sync mode) with `--moments extra.json`. Read `index.txt`.
+3. Run `wow-video-coaching` (frame-review mode) within budget.
 4. Load the cheat sheet for each dungeon/boss involved (`sinnaris/cheatsheets/*.md`) and the newest coaching doc, to catch repeats.
 5. Write the critique below.
 
@@ -29,7 +24,7 @@ Classify the root cause, one per moment, in this order of blame (first that appl
 1. **Awareness** — warning was on screen, he didn't act (`tunnel-rotation`, `defensive-late` with SI/Barkskin ready).
 2. **Plan** — no decided spot or answer for a known mechanic (`wrong-spot`, `no-move` on a cheat-sheet row).
 3. **Execution** — right idea, late or sloppy (`late-move`, `facing`).
-4. **UI** — the warning wasn't visible (`ui-blind`): hand off to `guardian-ui-addons` with the exact display needed.
+4. **UI** — the warning wasn't visible (`ui-blind`): hand off to `wow-prep` (ui-addons mode) with the exact display needed.
 5. **Unavoidable** — say so; don't coach what wasn't his.
 
 Be direct. Name the mistake, the cost in HP% or damage, and the one thing to do instead, in the same sentence. No softeners, no praise padding; one line of what went right at the top is enough.
@@ -41,7 +36,7 @@ Be direct. Name the mistake, the cost in HP% or damage, and the one thing to do 
 3. Moment table: rank, fight, time, root cause, cost, fix. Deaths first.
 4. Three coaching themes, each tying several moments together (e.g. "moves on the hit, not the bar": Murder in a Row, Thornspike, Bedrock Slam).
 5. Drills, max three, each with a measurable gate for the next night ("zero Murder in a Row hits", "SI cast before every Caustic Waves", "Mangle count ≥ Thrash count").
-6. Hand-offs: UI gaps to `guardian-ui-addons`, keybind reach problems to `guardian-spec-keybind-reconcile`, new cadences to `guardian-boss-cheat-sheet`.
+6. Hand-offs: UI gaps to `wow-prep` (ui-addons mode), keybind reach problems to `wow-prep` (spec-keybinds mode), new cadences to `wow-prep` (boss-cheat-sheet mode).
 7. Watch list for him: at most 6 clips (recording, seek, one line), offered as 20s cuts (`ffmpeg -ss V -t 20 -c copy`) into `_<char>-review\<date>\clips\` on a yes.
 
 ## 4. Record
@@ -67,7 +62,7 @@ Feature: Video coaching from Archon recordings
 
   Scenario: Warning was not visible
     Given no cast bar or boss bar for a cheat-sheet ability appears in the frame
-    Then the root cause is UI and a display request is handed to guardian-ui-addons
+    Then the root cause is UI and a display request is handed to wow-prep (ui-addons mode)
 
   Scenario: Repeat
     Given a moment matches a drill from the previous coaching doc

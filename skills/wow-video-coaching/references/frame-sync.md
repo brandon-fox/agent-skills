@@ -1,11 +1,6 @@
----
-name: "archon-log-frame-sync"
-description: "Match a WoW combat log to Archon recordings on Brandon's PC, pick the costly moments from the log, and cut small contact-sheet images at those video times with local ffmpeg so a review spends tokens on a dozen frames instead of video."
----
-
 # Archon Log → Frame Sync (Sylvas and Sinnaris)
 
-This is the plumbing under `archon-video-review` and `guardian-video-coaching`. It runs entirely on Brandon's computer through the desktop link (Python 3 stdlib + ffmpeg in the device shell). Nothing from the log or the video enters the conversation except one short text index and the contact sheets the reviewer asks for. If the desktop link is absent, stop and say the session isn't linked; there is no cloud fallback for the video half.
+This is the plumbing under `wow-video-coaching` (frame-review mode) and `wow-video-coaching` (coaching mode). It runs entirely on Brandon's computer through the desktop link (Python 3 stdlib + ffmpeg in the device shell). Nothing from the log or the video enters the conversation except one short text index and the contact sheets the reviewer asks for. If the desktop link is absent, stop and say the session isn't linked; there is no cloud fallback for the video half.
 
 ## 1. Paths and folders
 
@@ -22,15 +17,15 @@ This is the plumbing under `archon-video-review` and `guardian-video-coaching`. 
 Pre-filter the night's log first; the full file is 250–650 MB and `grep` takes ~7–10s, after which the script runs in ~2–5s:
 
 ```
-cd "$HOME/mnt/ArchonVideos/_sinnaris-review/<date>"
-grep -E "Player-3684-0EED9514|ENCOUNTER_START|ENCOUNTER_END|CHALLENGE_MODE_START|CHALLENGE_MODE_END" "$HOME/mnt/Logs/WoWCombatLog-<stamp>.txt" > sinnaris-only.txt
-python3 ../framesync.py sinnaris-only.txt --name Sinnaris --videos "$HOME/mnt/ArchonVideos/warcraft-live" --out . --top 12
+cd "<archon-videos>/_sinnaris-review/<date>"
+grep -E "Player-3684-0EED9514|ENCOUNTER_START|ENCOUNTER_END|CHALLENGE_MODE_START|CHALLENGE_MODE_END" "<wow-logs>/WoWCombatLog-<stamp>.txt" > sinnaris-only.txt
+python3 ../framesync.py sinnaris-only.txt --name Sinnaris --videos "<archon-videos>/warcraft-live" --out . --top 12
 ```
 
 Full form:
 
 ```
-python3 framesync.py "<log>" --name Sinnaris --videos "$HOME/mnt/ArchonVideos/warcraft-live" --out "<out>" --top 12 [--moments extra.json] [--offset-ms N]
+python3 framesync.py "<log>" --name Sinnaris --videos "<archon-videos>/warcraft-live" --out "<out>" --top 12 [--moments extra.json] [--offset-ms N]
 ```
 
 The script (bottom of this file) is the source of truth; `_<char>-review\framesync.py` is a convenience copy, overwrite it if it differs. It:
@@ -42,7 +37,7 @@ The script (bottom of this file) is the source of truth; `_<char>-review\framesy
    - `LAPSE`: Ironfur (or Shield Block for Sylvas) down ≥ 4s while melee hits landed, rage/power available.
    - `IDLE`: no GCD cast for 4–30s while 3+ melee hits landed and he was alive.
    - `CD`: a major cooldown ready ≥ 20s in combat without being cast (Lunar Beam, Incarnation; Shield Wall/Avatar for Sylvas).
-   Optional `--moments` JSON adds moments from another skill (`guardian-log-review`, `back-hit-scan`) in `{"t": epoch_s, "type": "...", "note": "...", "cost": N, "seek": -3}` form. Give `cost` in the same units as max HP so the review's moments rank where you intend.
+   Optional `--moments` JSON adds moments from another skill (`wow-log-review` (guardian mode), `wow-log-review` (back-hit-scan mode)) in `{"t": epoch_s, "type": "...", "note": "...", "cost": N, "seek": -3}` form. Give `cost` in the same units as max HP so the review's moments rank where you intend.
 3. For the top N moments with a recording, cuts a **contact sheet**: frames at −3s, 0, +2s, each scaled to 640px wide and stacked side by side into one JPEG (`frames/<rank>_<type>_<fight>_<mmss>.jpg`, ~1920×360, ~60–120 KB). One image per moment, never a video.
 4. Writes `moments.json` and prints `index.txt`: one line per moment with rank, type, fight, log clock, video seek time, the log's one-line note, and the sheet path.
 
@@ -59,7 +54,7 @@ Verified 2026-10-15 on `<gaming-pc>`: Archon v1 `metadata.json` carries `startTi
 
 ## 4. Hand-off
 
-Return `index.txt` content (short) and the output folder. Clips (`-ss V -t 20 -c copy`) are cut only when `guardian-video-coaching` asks after the review, never up front.
+Return `index.txt` content (short) and the output folder. Clips (`-ss V -t 20 -c copy`) are cut only when `wow-video-coaching` (coaching mode) asks after the review, never up front.
 
 ## Acceptance
 
