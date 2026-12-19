@@ -1,11 +1,6 @@
----
-name: "guardian-log-review"
-description: "Review Sinnaris's Guardian Druid combat logs (raw WoWCombatLog splits, WCL report, or Events CSV) for rotation timing, cooldown usage, defensives and deaths, and record the review in the Sinnaris project."
----
-
 # Guardian Log Review — Sinnaris
 
-Use this when Brandon uploads combat log splits, pastes a Warcraft Logs link, or asks for a run, boss, rotation or death review for Sinnaris. Output is a direct, timestamped review in chat plus a doc in the Sinnaris project. Keep Sinnaris and Sylvas (Prot Warrior, `prot-warrior-log-review`) separate. Any ability fact stated in a review that isn't a measured value goes through `wow-fact-check` first; `sinnaris/meta.md` holds the verified rows. `sinnaris/spec-and-keybinds.md` holds his macros and bar layout.
+Use this when Brandon uploads combat log splits, pastes a Warcraft Logs link, or asks for a run, boss, rotation or death review for Sinnaris. Output is a direct, timestamped review in chat plus a doc in the Sinnaris project. Keep Sinnaris and Sylvas (Prot Warrior, `wow-log-review` (prot-warrior mode)) separate. Any ability fact stated in a review that isn't a measured value goes through `wow-fact-check` first; `sinnaris/meta.md` holds the verified rows. `sinnaris/spec-and-keybinds.md` holds his macros and bar layout.
 
 Standing goal (2026-11-01): **cut damage taken while raising DPS**, and map every recommended change to a measured, projected gain. Don't assume what needs changing; measure the value of each press first.
 
@@ -28,8 +23,8 @@ Standing goal (2026-11-01): **cut damage taken while raising DPS**, and map ever
 ## 1. Identify the input
 
 1. **Raw combat log splits** (`Split-<ts>-<Fight>.txt` or `WoWCombatLog*.txt`), uploaded or reachable through the desktop link. Preferred; go to 2A. The full night log on the PC may hold fights that were never uploaded as splits, and an uploaded file may be a partial snapshot of a log that kept growing (11-01: 139 MB uploaded, 257 MB on the PC); list every `CHALLENGE_MODE_START` in the PC copy before choosing what to review. An uploaded `Split-` file and the full log can be the same content; check before parsing both.
-2. **Warcraft Logs report** from the Archon app: follow section 2A of `prot-warrior-log-review` with Sinnaris's name; credentials and network rules there apply.
-3. **Events CSV**: follow section 2C of `prot-warrior-log-review`.
+2. **Warcraft Logs report** from the Archon app: follow section 2A of `wow-log-review` (prot-warrior mode) with Sinnaris's name; credentials and network rules there apply.
+3. **Events CSV**: follow section 2C of `wow-log-review` (prot-warrior mode).
 
 ## 2A. Parse raw logs (always with a script, never into context)
 
@@ -94,7 +89,7 @@ Direct recommendations, unknowns flagged inline as VERIFY, no restating of table
 
 ## 5. Record
 
-Write `sinnaris/log-review-YYYY-MM-DD.md` to the Sinnaris project in the same section order as the chat report, with a runs table (fight, result, deaths, DPS, incoming/s, cpm, Ironfur hit coverage, busters answered, lowest HP). Copy it to Drive `23_World_of_Warcraft/Sinnaris` as `sinnaris — log-review-YYYY-MM-DD.md` (text/markdown). Append nothing to older reviews. Apply verified facts to `sinnaris/meta.md` and macro findings to `sinnaris/spec-and-keybinds.md`; propose a skill update when a standing fact here changes. Carry the next key's one fix as a comment on the recurring Wednesday "ONE fix per key" Todoist task. When Archon recordings exist for the night, run or offer `guardian-video-coaching` and export the flagged moments as `extra.json` (with `cost` and `seek`) for it.
+Write `sinnaris/log-review-YYYY-MM-DD.md` to the Sinnaris project in the same section order as the chat report, with a runs table (fight, result, deaths, DPS, incoming/s, cpm, Ironfur hit coverage, busters answered, lowest HP). Copy it to Drive `23_World_of_Warcraft/Sinnaris` as `sinnaris — log-review-YYYY-MM-DD.md` (text/markdown). Append nothing to older reviews. Apply verified facts to `sinnaris/meta.md` and macro findings to `sinnaris/spec-and-keybinds.md`; propose a skill update when a standing fact here changes. Carry the next key's one fix as a comment on the recurring Wednesday "ONE fix per key" Todoist task. When Archon recordings exist for the night, run or offer `wow-video-coaching` (coaching mode) and export the flagged moments as `extra.json` (with `cost` and `seek`) for it.
 
 ## Acceptance
 

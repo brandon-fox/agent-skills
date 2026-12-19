@@ -1,0 +1,39 @@
+# Leak rules for this repo: gitleaks' built-in secret rules plus the personal-value rules
+# that used to live in scripts/leak_guard.py. The private overlay adds its personal terms
+# in .gitleaks.local.toml, which extends this file (see ADR 0002).
+title = "agent-skills leak rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "local-path"
+description = "Absolute local path"
+regex = '''(?i)(C:[\\/]Users[\\/]|/Users/|/home/)[A-Za-z0-9._-]+'''
+
+[[rules]]
+id = "non-noreply-email"
+description = "Email other than the GitHub noreply address"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+  [[rules.allowlists]]
+  regexTarget = "match"
+  regexes = ['''@users\.noreply\.github\.com$''', '''^noreply@github\.com$''']
+
+[[rules]]
+id = "private-claude-link"
+description = "Private claude.ai link"
+regex = '''claude\.ai/(code/)?artifact/[A-Za-z0-9-]+'''
+
+[[rules]]
+id = "object-id"
+description = "Document or object id"
+regex = '''(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b'''
+
+# Overlay files are where private values live; the rule files hold patterns, not values.
+[[allowlists]]
+description = "overlay files, rule files and git internals"
+paths = [
+  '''(^|/)references/local\.md$''',
+  '''(^|/)\.gitleaks(\.local)?\.toml$''',
+  '''(^|/)\.git/''',
+]

@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
   "displayName": "Agent Skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Brandon's custom skills: personal ops, Monarch, WoW coaching, burn runs, leak guard",
   "repository": "https://github.com/brandon-fox/agent-skills",
   "license": "MIT"

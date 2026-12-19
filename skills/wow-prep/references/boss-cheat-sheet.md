@@ -1,8 +1,3 @@
----
-name: "guardian-boss-cheat-sheet"
-description: "Build a pre-fight cheat sheet for a dungeon or raid boss for Sinnaris (Guardian Druid): ability cadence from his own logs plus guide mechanics, mapped to Barkskin/SI/FR/move/kick/soothe/dispel responses."
----
-
 # Guardian Boss Cheat Sheet — Sinnaris
 
 Use this before a key or raid night when Brandon names a dungeon or boss, or after a log review surfaces a mechanic he keeps eating. Output is one table per boss (plus a trash table) he can read in 30 seconds before the pull, saved in the Sinnaris project.
@@ -48,7 +43,7 @@ Per boss, a table: Ability · First · Repeats · What it did to you (from log, 
 
 Save to the Sinnaris project as `sinnaris/cheatsheets/<dungeon-slug>.md`, one file per dungeon or raid, replacing the previous version and keeping a "Measured from" line with the log dates. When he asks for something to glance at in-game, also render it as a single PNG (Playwright screenshot of a minimal HTML table, 2× scale) and send the file.
 
-Keep rows short. No rotation advice in the sheet; that lives in `guardian-log-review`.
+Keep rows short. No rotation advice in the sheet; that lives in `wow-log-review` (guardian mode).
 
 ## Acceptance
 

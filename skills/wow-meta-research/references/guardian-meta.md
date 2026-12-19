@@ -1,11 +1,6 @@
----
-name: "guardian-meta-research"
-description: "Research the current Guardian Druid meta for Sinnaris (patch notes, rotation priority, talents, stat priority, BiS, dungeon pool) and record dated changes in the Sinnaris project."
----
-
 # Guardian Meta Research — Sinnaris
 
-Use this when Brandon asks what changed, before a log review after a patch, when a new season or dungeon pool starts, or roughly weekly during an active season. Output is a short diff against the last known state, saved to the project, so `guardian-log-review` and `guardian-boss-cheat-sheet` judge against the current meta rather than training-data memory.
+Use this when Brandon asks what changed, before a log review after a patch, when a new season or dungeon pool starts, or roughly weekly during an active season. Output is a short diff against the last known state, saved to the project, so `wow-log-review` (guardian mode) and `wow-prep` (boss-cheat-sheet mode) judge against the current meta rather than training-data memory.
 
 ## 1. Establish the baseline
 
@@ -26,7 +21,7 @@ Prefer pages dated within the current patch. WebFetch each one with a prompt tha
 ## 3. Diff
 
 For each baseline field: unchanged / changed (old → new, source, date). Translate changes into what Sinnaris should do differently:
-- Priority or cooldown change → update the "Standing facts" block in `guardian-log-review` (propose a skill update) and the flow chart if one is published.
+- Priority or cooldown change → update the "Standing facts" block in `wow-log-review` (guardian mode) (propose a skill update) and the flow chart if one is published.
 - Talent change → say which abilities appear or disappear so reviews don't recommend buttons he lacks.
 - BiS or stat change → one line on how the gear plan shifts; don't rewrite the gear plan here.
 - Dungeon pool change → list cheat sheets to build or retire.
@@ -52,7 +47,7 @@ Feature: Guardian meta research for Sinnaris
     Given a source shows a different priority order or cooldown than the baseline
     When the skill runs
     Then the diff shows old → new with source and date
-    And it proposes updating the standing facts in guardian-log-review
+    And it proposes updating the standing facts in wow-log-review (guardian mode)
 
   Scenario: Source disagreement
     Given Method and Icy Veins recommend different hero trees

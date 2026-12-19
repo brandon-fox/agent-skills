@@ -33,7 +33,7 @@ In the reply: state the fact, the source, the confidence, and what changes if it
 
 ## 4. Record
 
-Append or update the row in `sinnaris/meta.md` (or the Sylvas project's equivalent) under "Verified abilities": ability, fact, source, confidence, date. One row per ability; replace an older row rather than adding a second. `guardian-meta-research` re-confirms these rows on its runs.
+Append or update the row in `sinnaris/meta.md` (or the Sylvas project's equivalent) under "Verified abilities": ability, fact, source, confidence, date. One row per ability; replace an older row rather than adding a second. `wow-meta-research` (guardian-meta mode) re-confirms these rows on its runs.
 
 ## 5. Example from 2026-10-15
 

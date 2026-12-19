@@ -1,8 +1,3 @@
----
-name: "prot-warrior-log-review"
-description: "Pull Sylvas's WoW logs (Warcraft Logs report, Archon app upload link, raw combat log, or Events CSV) and review his Protection Warrior play for the Sylvas project."
----
-
 # Prot Warrior Log Review — Sylvas
 
 Use this skill when Brandon shares a Warcraft Logs link, an Archon app upload result, a combat log, or an Events CSV, or asks for a run/pull/boss review. The output is a direct, timestamped review of Sylvas's Protection Warrior play, plus an offer to record it in the Sylvas project.

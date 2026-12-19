@@ -1,15 +1,10 @@
----
-name: "forever-log-review"
-description: "Pull Brandon's WoW Forever combat log from his PC and review his Tauren Protection Warrior tanking per dungeon pull; record fixes in the WoW FOREVER project."
----
-
 # Forever Log Review — Tauren Prot Warrior
 
 Forever is a separate game from retail. Do not apply retail Prot Warrior kit, talents, or Archon data. Source of truth: project doc `claude/forever-character-spec.md`.
 
 ## 1. Get the log
 1. Raw `WoWCombatLog*.txt` from the Forever install's `Logs` folder via the device bridge. VERIFY the folder name the first time (`_classic_` or a Forever-specific folder) and write it back into this step.
-2. Warcraft Logs report link — only if WCL supports Forever (VERIFY). If yes, reuse the API flow from `prot-warrior-log-review` 2A (credentials stay in env vars on Brandon's PC, run through the device shell).
+2. Warcraft Logs report link — only if WCL supports Forever (VERIFY). If yes, reuse the API flow from `wow-log-review` (prot-warrior mode) 2A (credentials stay in env vars on Brandon's PC, run through the device shell).
 3. If neither: ask for the file. Do not retry blocked network routes.
 
 Prereqs Brandon controls: `/combatlog` before the first pull; Advanced Combat Logging on (System → Network). Outside raids the file only flushes after enough events — a short log may be incomplete; say so.

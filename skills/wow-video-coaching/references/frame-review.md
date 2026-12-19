@@ -1,11 +1,6 @@
----
-name: "archon-video-review"
-description: "Read the contact sheets that archon-log-frame-sync cut from Brandon's Archon recordings and say what the screen shows at each costly moment (position, facing, cursor, cast bars, timers, UI) without ever loading video."
----
-
 # Archon Video Review (frame comprehension)
 
-Use after `archon-log-frame-sync` has produced `index.txt` and `frames/`. This skill turns a frame into an observation the log can't make: where he stood, which way he faced, what the cursor was doing, which bars were on screen, whether the UI showed the thing he missed. It never opens an .mp4, never asks for more than the budgeted sheets, and writes observations in a fixed shape so `guardian-video-coaching` can merge them with the log.
+Use after `wow-video-coaching` (frame-sync mode) has produced `index.txt` and `frames/`. This skill turns a frame into an observation the log can't make: where he stood, which way he faced, what the cursor was doing, which bars were on screen, whether the UI showed the thing he missed. It never opens an .mp4, never asks for more than the budgeted sheets, and writes observations in a fixed shape so `wow-video-coaching` (coaching mode) can merge them with the log.
 
 ## 1. Token rules
 
@@ -34,7 +29,7 @@ Use after `archon-log-frame-sync` has produced `index.txt` and `frames/`. This s
 | How many enemies are on screen around him, and is a boss among them? | Pull composition (trash alive at a boss) |
 | Player HP bar level; defensive icons lit on the bars? (crop only) | Defensive timing |
 | Cursor position (ground, UI, off-target)? (crop only) | Mouse-driven abilities, camera control |
-| Anything occluding the center (chat, map, loot, wide frames, spell effects)? | UI clutter feeding `guardian-ui-addons` |
+| Anything occluding the center (chat, map, loot, wide frames, spell effects)? | UI clutter feeding `wow-prep` (ui-addons mode) |
 
 If a frame is black, a loading screen or a death-cam shot, say so and don't guess.
 
@@ -80,5 +75,5 @@ Feature: Frame comprehension from Archon contact sheets
 
   Scenario: Sync failure
     Given sheet #1 shows a scene that does not match its log note
-    Then the review says sync failed and hands back to archon-log-frame-sync for --offset-ms
+    Then the review says sync failed and hands back to wow-video-coaching (frame-sync mode) for --offset-ms
 ```
